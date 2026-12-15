@@ -174,6 +174,44 @@ footer{max-width:860px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);f
   .play *{animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* 第9章 雲の上の蔵 */
+.note9a{transform:translate(0,0)}
+.play .note9a{animation:note9a 2.6s ease-in-out 1s both}
+@keyframes note9a{0%{transform:translate(-128px,170px);opacity:0}10%{opacity:1}100%{transform:translate(0,0);opacity:1}}
+.note9b{transform:translate(0,0)}
+.play .note9b{animation:note9b 2.6s ease-in-out 4s both}
+@keyframes note9b{0%{transform:translate(-112px,-186px);opacity:0}10%{opacity:1}100%{transform:translate(0,0);opacity:1}}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 4px 4px}
+.cat{font:500 14px var(--body);color:var(--sky);background:#fff;border:1.5px solid var(--sky);border-radius:999px;padding:5px 14px;cursor:pointer}
+.cat.on{background:var(--sky);color:#fff}
+.catbox{margin:10px 4px 4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.catbox .items{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.9}
+.catbox .items b{font-family:var(--display);color:var(--wood);display:block}
+.catbox pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.7;color:#c9d3e6;background:#1f2738;border-radius:10px;padding:10px 12px;overflow-x:auto}
+.catbox pre .hl{color:#ffd75e}
+@media(max-width:600px){.catbox{grid-template-columns:1fr}}
+
+/* 第10章 しずくへの手紙 */
+.bundle10{transform:translate(0,0)}
+.play .bundle10{animation:bundle10 4.2s ease-in-out 1s both}
+@keyframes bundle10{0%{transform:translate(-372px,0);opacity:0}8%{opacity:1}40%{transform:translate(-186px,0)}55%{transform:translate(-186px,0)}100%{transform:translate(0,0)}}
+.reply10{transform:translate(0,0)}
+.play .reply10{animation:reply10 3s ease-in-out 5.6s both}
+@keyframes reply10{0%{transform:translate(372px,0);opacity:0}10%{opacity:1}100%{transform:translate(0,0);opacity:1}}
+.play .sway{animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.sway{transform-box:fill-box;transform-origin:center bottom}
+.chat10{margin:10px 4px 4px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.log10{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:180px;max-height:300px;overflow-y:auto;font-size:14px;line-height:1.8}
+.log10 .u{background:#eef2fa;border-radius:10px 10px 2px 10px;padding:6px 10px;margin:6px 0 6px 18%}
+.log10 .s{background:#fff8ea;border:1px solid #efdcb6;border-radius:10px 10px 10px 2px;padding:6px 10px;margin:6px 18% 6px 0}
+.log10 .s::before{content:"💧 しずく　";color:var(--wood);font-size:12px}
+.stack10{background:#1f2738;color:#c9d3e6;border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:12px;line-height:1.7;max-height:300px;overflow-y:auto}
+.stack10 .cnt{color:#ffd75e;font-family:var(--body);font-size:13px;display:block;margin-bottom:4px}
+.row10{display:flex;gap:8px;margin:10px 4px 4px}
+.row10 input{flex:1;min-width:0;font:16px var(--body);border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+@media(max-width:600px){.chat10{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -182,8 +220,8 @@ footer{max-width:860px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);f
 
 <header class="hero">
   <h1>作業机と書庫の物語</h1>
-  <p class="sub">HTMLからGitHubまで、G'sの最初の1か月の道のり</p>
-  <p>これは、G's（DEV32期）に入学した牧子さんが、最初の1か月で歩いてきた道のりを、ひとつの物語にしたものです。カッコの中は、物語の中のものが、実際には何にあたるかを示しています。スクロールすると、章ごとの絵が動きます。</p>
+  <p class="sub">HTMLからWeb APIまで、G'sの最初の2か月の道のり</p>
+  <p>これは、G's（DEV32期）に入学した牧子さんが、入学してから最初の2か月で歩いてきた道のりを、ひとつの物語にしたものです。カッコの中は、物語の中のものが、実際には何にあたるかを示しています。スクロールすると、章ごとの絵が動きます。</p>
 </header>
 
 <!-- 第一章 -->
@@ -652,8 +690,163 @@ footer{max-width:860px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);f
   </div>
 </section>
 
+
+<!-- 第九章 -->
+<section class="ch" id="ch9" data-title="第九章">
+  <div class="tag">第九章　第5回 JavaScript③（Firebase）</div>
+  <h2>家族と開く、雲の上の蔵</h2>
+  <div class="scene">
+    <button class="replay" type="button">もう一度</button>
+    <svg viewBox="0 0 600 330" role="img" aria-label="牧子さんの家で書いたノートが、雲の上の蔵にしまわれ、離れて暮らす家族の家に届く。蔵の入口には受付と番人がいる">
+      <!-- 雲 -->
+      <g class="fade">
+        <path d="M214 118 q-34 0 -34 -28 q0 -30 36 -30 q8 -30 46 -28 q22 -24 60 -12 q36 -8 52 18 q40 -2 42 30 q2 30 -36 30 z" fill="#fff" stroke="var(--sky)" stroke-width="2"/>
+      </g>
+      <!-- 蔵 -->
+      <g class="pop d1">
+        <polygon points="306,40 266,64 346,64" fill="#6b4a2a"/>
+        <rect x="274" y="64" width="64" height="42" fill="#f1ead8" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="298" y="80" width="16" height="26" fill="#6b4a2a"/>
+      </g>
+      <text x="300" y="142" text-anchor="middle" class="svg-strong" font-size="14">雲の上の蔵（Firebase）</text>
+      <text x="300" y="160" text-anchor="middle" class="mono fade d2" font-size="11.5" fill="var(--sky)">rooms / 合言葉 / note</text>
+      <!-- 受付と番人 -->
+      <g class="rise d3">
+        <rect x="426" y="52" width="150" height="38" rx="6" fill="#fff8ea" stroke="var(--wood)" stroke-width="1.5"/>
+        <text x="501" y="68" text-anchor="middle" font-size="11" class="svg-label">受付を通った人だけ</text>
+        <text x="501" y="83" text-anchor="middle" font-size="10.5" class="mono" fill="var(--wood)">auth != null</text>
+        <path d="M426 72 H392" stroke="var(--wood)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </g>
+      <!-- 左の家 -->
+      <polygon points="100,214 42,250 158,250" fill="#c9d6ee" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="54" y="250" width="92" height="48" fill="#fbe7c4" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="90" y="268" width="20" height="30" fill="var(--wood)"/>
+      <text x="100" y="318" text-anchor="middle" class="svg-label">牧子さんの家</text>
+      <!-- 右の家 -->
+      <polygon points="500,214 442,250 558,250" fill="#d8e8d6" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="454" y="250" width="92" height="48" fill="#fbe7c4" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="490" y="268" width="20" height="30" fill="var(--wood)"/>
+      <text x="500" y="318" text-anchor="middle" class="svg-label">離れて暮らす家族の家</text>
+      <!-- 道すじ -->
+      <path class="draw" d="M126 212 Q160 170 214 124" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path class="draw" d="M392 124 Q440 170 474 212" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="172" y="190" class="mono fade d3" font-size="12" fill="var(--sky)">set</text>
+      <text x="172" y="208" class="svg-label fade d3" font-size="11">（上から置きかえる）</text>
+      <text x="420" y="226" text-anchor="end" class="mono fade d7" font-size="12" fill="var(--sky)">onValue</text>
+      <text x="420" y="244" text-anchor="end" class="svg-label fade d7" font-size="11">（変わったら知らせる）</text>
+      <!-- しまわれるノート（最後は蔵のとなり） -->
+      <g class="note9a"><g transform="translate(228 76)"><rect width="34" height="26" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/><text x="17" y="17" text-anchor="middle" font-size="9" fill="var(--ink)">ノート</text></g></g>
+      <!-- 家族に届くノート（最後は右の家の前） -->
+      <g class="note9b"><g transform="translate(412 262)"><rect width="34" height="26" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/><text x="17" y="17" text-anchor="middle" font-size="9" fill="var(--ink)">ノート</text></g></g>
+    </svg>
+  </div>
+  <div class="text">
+    <p>引き出しには、ひとつだけ、できないことがありました。引き出しは、その家の中にしかありません。牧子さんのパソコンでしまったメモは、牧子さんのパソコンでしか開けないのです（localStorage は、その端末のブラウザの中だけ）。</p>
+    <p>この日の授業で出てきたのは、<strong>雲の上の蔵</strong>でした（Firebase の Realtime Database）。蔵は、インターネットの向こうにあります。だから、合言葉を知っている人なら、離れた家からでも、同じ蔵の同じ棚を開けることができます。授業では、蔵を使って、みんなで書きこめるおしゃべりの部屋（チャットアプリ）を作りました。</p>
+    <p>さて、この蔵に、何をしまおう。</p>
+    <p>牧子さんは、いくつも考えました。読書会の仲間と、読書メモを分かち合う部屋。イノチAIに近い、もっと大きな部屋。けれど最後に選んだのは、いちばん素朴な形でした。<strong>エンディングノートを書いて、離れて暮らす家族と分かち合う</strong>。自分の希望を蔵にしまっておけば、家族がいつでも読めます。</p>
+    <p>蔵の棚には、家族ごとの<strong>部屋</strong>を作りました。部屋の名前は、家族だけが知っている合言葉です（rooms/合言葉/note）。</p>
+    <p>おしゃべりの部屋では、新しい言葉をどんどん後ろに積んでいきました（push）。けれどエンディングノートは、一家に一冊です。書き直すたびに、前のノートの上から、そっと置きかえます（set）。蔵の中身が変わったら、すぐに知らせてもらい（onValue）、ノートを消すときは、棚ごと片づけます（remove）。印刷して、紙で手渡すこともできるようにしました。</p>
+    <p>ここでも、AIに模型を作ってもらい、手順書を横に置いて、牧子さんは自分の手で打ちました。打つたびに、小さなつまずきがありました。押されたら動く仕掛けの中に、もう一つ同じ仕掛けを入れてしまったこと（クリックの入れ子）。同じ道具を、2回運びこんでしまったこと（import の重なり）。メモ用紙の書き方が、部屋によってちがうこと。骨組み（HTML）では <code>&lt;!-- --&gt;</code>、内装（CSS）では <code>/* */</code>、スイッチ（JavaScript）では <code>//</code>。スイッチの部屋の扉（<code>&lt;/script&gt;</code>）の外に、命令を書いてしまったこともありました。そのたびに、どこがおかしいのかを1か所ずつ教えてもらい、自分で直しました。</p>
+    <p>蔵の<strong>鍵</strong>（Firebase の設定）は、別の紙にしまいました（config.js）。そして、書庫に送らないものの<strong>名簿</strong>に、その紙の名前を書きました（.gitignore）。Gitの回の授業で聞いたときには、ぴんとこなかった名簿です。自分のパソコンでは家が動き、書庫には鍵が載らない。「書庫に送らないものを決めておく紙なのだ」と、このとき腑に落ちました。</p>
+    <p>鍵を書庫に送らないので、展示室に飾った家は、開いても動きません。授業の最後に、先生はこう言っていました。それでいい、と。キーを載せない癖を、今のうちからつけておくためです。</p>
+    <p>最初の蔵は、合言葉さえ知っていれば、だれでも開けられる作りでした。大事なノートをしまうには、心もとない。そこで、玄関に<strong>受付</strong>をつけました（Google ログイン）。名前を確かめた人にだけ、合言葉の欄が現れます。蔵の<strong>番人</strong>には、「受付を通った人しか入れないこと」という決まりを渡しました（ルール：auth != null）。ノートの「書いた人」は、受付で確かめた名前から取るので、ほかの人の名前を名乗ることもできません。</p>
+    <p>シンプルなノートができると、牧子さんは、家をコピーして、二軒目を建てました（リッチ版）。</p>
+    <p>項目を、5つの分野に分けました。大切にしたいこと、医療・介護、お金・財産、葬儀・お墓、大切な人へ。分野のボタンを押すと、その分野の項目だけが並びます。ボタンにはそれぞれ名札（data-cat）をつけておき、押されたボタンの名札を読んで、どの棚を見せるかを決めました。</p>
+  </div>
+  <div class="scene">
+    <div class="note" style="margin:4px">分野のボタンを押してみてください。ボタンの名札（data-cat）を読んで、その分野の棚だけを出します。右は、蔵にしまわれる「荷物の中の荷物」の形です。</div>
+    <div class="cats" id="cats9">
+      <button class="cat on" type="button" data-cat="values">大切にしたいこと</button>
+      <button class="cat" type="button" data-cat="medical">医療・介護</button>
+      <button class="cat" type="button" data-cat="money">お金・財産</button>
+      <button class="cat" type="button" data-cat="funeral">葬儀・お墓</button>
+      <button class="cat" type="button" data-cat="message">大切な人へ</button>
+    </div>
+    <div class="catbox"><div class="items" id="items9"></div><pre id="json9"></pre></div>
+  </div>
+  <div class="text">
+    <p>ノートの形も変わりました。ひとつの荷物の中に、分野ごとの小さな荷物を入れる、<strong>荷物の中の荷物</strong>です（入れ子のオブジェクト）。ノートの形が、そのままデータの形になる。牧子さんは、イノチAIのデータの持ち方も、こうして考えればいいのかもしれないと思いました。</p>
+    <p>延命措置や、病名を知りたいかどうかは、「希望する／希望しない／家族に任せる／まだ決められない」の丸い札（ラジオボタン）で選び、その下に、理由や気持ちをひとこと書けるようにしました。丸い札は、ふつうの書く欄とちがって、「いま選ばれている札」を探しに行かなければ、答えがわかりません（:checked）。</p>
+    <p>すべての書く欄に、話しかけると文字になる窓をつけました（音声入力）。すべての問いには、書く前に気持ちや理由を考えるための「考えるヒント」をつけました。高齢の家族にも読みやすいように、字は UD フォントにし、大きさを3段階から選べるようにしました。字の大きさのしくみ（px と rem）は、AIの家庭教師に教わってから、手伝ってもらいました。</p>
+    <p>お金の分野のいちばん上には、「口座番号・暗証番号・パスワードは書かないでください」と書きました。表示するときは、書かれた文字を、ただの文字として出すようにしました（.text()）。受付を出るときは、画面の中身をすべて片づけます。保存しないまま家を出ようとすると、「保存していない内容があります」と声をかけます。</p>
+    <p>いちばん大変だったのは、項目が増えたことでした。蔵にしまうとき、読む場所に出すとき、書く欄に戻すとき。同じ項目を3か所に書かなければならず、1か所でも名前がちがうと、その項目だけが出てきません。</p>
+    <p>雲の上の蔵ができて、エンディングノートは、家族のいる家まで届くようになりました。</p>
+  </div>
+</section>
+
+<!-- 第十章 -->
+<section class="ch" id="ch10" data-title="第十章">
+  <div class="tag">第十章　第6回 JavaScript④（Web API）</div>
+  <h2>しずくへの手紙</h2>
+  <div class="scene">
+    <button class="replay" type="button">もう一度</button>
+    <svg viewBox="0 0 600 300" role="img" aria-label="家から出た手紙の束が、展示室の裏の作業部屋で鍵を添えられ、遠くの言葉の職人に届く。職人は決まった形の返事を返す">
+      <!-- 家としずく -->
+      <polygon points="96,92 36,132 156,132" fill="#c9d6ee" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="48" y="132" width="96" height="82" fill="#fbe7c4" stroke="var(--ink)" stroke-width="2"/>
+      <g class="sway"><path d="M96 146 C96 146 80 168 80 180 C80 190 87 197 96 197 C105 197 112 190 112 180 C112 168 96 146 96 146 Z" fill="#e3eefb" stroke="var(--sky)" stroke-width="2"/>
+        <path d="M89 182 q2 2 4 0 M99 182 q2 2 4 0" stroke="var(--sky)" stroke-width="1.4" fill="none"/>
+        <path d="M92 189 q4 3 8 0" stroke="var(--sky)" stroke-width="1.4" fill="none"/></g>
+      <text x="96" y="234" text-anchor="middle" class="svg-strong" font-size="14">しずくのいる家</text>
+      <text x="96" y="252" text-anchor="middle" class="mono" font-size="11" fill="var(--sky)">$.ajax</text>
+      <!-- 作業部屋 -->
+      <g class="pop d1">
+        <rect x="236" y="118" width="128" height="96" rx="8" fill="#f1ead8" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="280" y="150" width="40" height="34" rx="4" fill="#8a8f9c" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="300" cy="167" r="7" fill="#d4a017"/>
+        <text x="300" y="140" text-anchor="middle" font-size="11" class="svg-label">鍵をあずかる係</text>
+        <text x="300" y="204" text-anchor="middle" font-size="10.5" class="mono" fill="var(--wood)">ID トークンを確かめる</text>
+      </g>
+      <text x="300" y="234" text-anchor="middle" class="svg-strong" font-size="14">展示室の裏の作業部屋</text>
+      <text x="300" y="252" text-anchor="middle" class="mono" font-size="11" fill="var(--sky)">Netlify Edge Functions</text>
+      <!-- 職人の工房 -->
+      <g class="pop d2">
+        <rect x="430" y="112" width="140" height="102" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M470 150 h60 M470 166 h60 M470 182 h40" stroke="var(--muted)" stroke-width="2"/>
+        <circle cx="530" cy="190" r="10" fill="none" stroke="var(--wood)" stroke-width="2"/>
+      </g>
+      <text x="500" y="234" text-anchor="middle" class="svg-strong" font-size="14">言葉の職人</text>
+      <text x="500" y="252" text-anchor="middle" class="mono" font-size="11" fill="var(--sky)">Claude API</text>
+      <path class="draw" d="M156 102 H430" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+      <path class="draw" d="M430 66 H156" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+      <text x="176" y="92" class="svg-label fade d2" font-size="11">手紙の束（会話の配列）</text>
+      <text x="300" y="56" text-anchor="middle" class="svg-label fade d9" font-size="11">決まった形の返事（JSON）</text>
+      <!-- 手紙の束（最後は職人の前） -->
+      <g class="bundle10"><g transform="translate(400 94)"><rect x="4" y="-4" width="26" height="18" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1"/><rect x="2" y="-2" width="26" height="18" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1"/><rect width="26" height="18" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="1.2"/><path d="M0 0 L13 10 L26 0" stroke="var(--ink)" stroke-width="1" fill="none"/></g></g>
+      <!-- 返事（最後は家の前） -->
+      <g class="reply10"><g transform="translate(160 56)"><rect width="40" height="20" rx="3" fill="#fff8ea" stroke="var(--wood)" stroke-width="1.2"/><text x="20" y="14" text-anchor="middle" font-size="10" class="mono" fill="var(--wood)">{ }</text></g></g>
+      <text x="300" y="284" text-anchor="middle" class="svg-label fade d10">職人は前の手紙を覚えていないので、束をまるごと送る</text>
+    </svg>
+  </div>
+  <div class="text">
+    <p>この日の授業は、<strong>遠くの職人に手紙を出す</strong>方法でした（Web API）。決まった書き方で手紙を出すと、決まった形で返事が届きます（JSON）。手紙は、この家のスイッチから出します（$.ajax）。</p>
+    <p>牧子さんが手紙を出す相手は、決まっていました。言葉の職人（Claude）です。前の章で建てたエンディングノートの家に、AIの聴き手「しずく」を呼ぶことにしました。課題の箱も、前の家をコピーして新しく用意しました（kadai05_ending-note-shizuku）。見た目を整えるのはあとまわしにして、まずは、しずくと話せるようにすることから始めました。</p>
+    <p>最初の手紙を出して、わかったことがあります。職人は、<strong>前の手紙を覚えていません</strong>。一通ごとに、はじめて会った人のように読むのです。そこで牧子さんは、それまでのやりとりを全部、<strong>手紙の束</strong>にして、毎回まるごと送ることにしました（会話を配列にためて送る）。束を読めば、職人は、話の流れがわかります。</p>
+  </div>
+  <div class="scene">
+    <div class="note" style="margin:4px">しずくに話しかけてみてください。右の黒い紙が、職人に送られる「手紙の束」です。話すたびに、束が一通ずつ厚くなります。（ここでの返事は見本の文で、本物のしずくではありません）</div>
+    <div class="chat10"><div class="log10" id="log10"></div><div class="stack10" id="stack10"></div></div>
+    <div class="row10"><input id="in10" type="text" value="祖母の家の縁側で、夏の夕方に西瓜を食べたこと" aria-label="しずくに話す"><button class="btn" id="send10" type="button">しずくに話す</button></div>
+  </div>
+  <div class="text">
+    <p>しずくへのお願いの文も、役目ごとに分けました。話を<strong>聴く</strong>ときの手紙。聴いた話を、<strong>物語にまとめる</strong>ときの手紙。物語から、<strong>ACP文書の草案を書く</strong>ときの手紙。物語や草案は、決まった形（JSON）で返してもらい、家の決まった場所に置きます。</p>
+    <p>家の中には、話す前に、<strong>ひと呼吸</strong>する部屋を作りました。気持ちを落ち着けてから、三つの問い（いきいきしていたころ／一枚の写真／4枚のカードから1枚）か、問いのカードを一枚えらんで、文字か声で答えます。しずくは、相手の話を受けとめて、問いを<strong>一つだけ</strong>返します。「なぜ？」と問いつめることはしません。</p>
+    <p>対話が終わると、しずくは、物語と、<strong>大切なものの札</strong>を書いてくれます。けれど、札を決めるのは、しずくではありません。合う札は押し、合わない札は「×」で外し、自分の言葉を足す。本人が確かめた札だけが、ノートに写せます。</p>
+    <p>しずくと話してみると、職人のくせも見えてきました。短い話から物語を作ると、<strong>話していないことを足して</strong>しまうことがあるのです。ある日の草案には、語りのどこにも出てこない「母親」という続柄が、書きこまれていました。牧子さんは、そのたびにお願いの文を書きかえました。短い話は、物語も短くする。続柄を推し量らない。</p>
+    <p>ACPの草案は、いくつもの物語を重ねて読んでから作ることにしました（布置）。3つの見方で同時に読んでもらい、読み方がそろわないときは、2回までやり直します。それでもそろわなければ、草案は作らずに止めます。草案の中では、「本人記入」と「AI読み取り」に印をつけて分けました。医療についての読み取りは、「〜かもしれません」で終わらせ、もとの言葉が語りの中にあるときだけ出します。読み取れないときは、「読み取れませんでした」と書いて、話し合うための問いを添えます。医療・介護とお金の欄は、そもそも職人に送りません。</p>
+    <p>人生の話をするアプリなので、つらい言葉が出てくることもあります。「死にたい」などの言葉があると、相談窓口の電話番号が出るようにしました。番号は、厚生労働省のページで確かめました。つらい記憶にふれる言葉が語られていたら、草案は作らずに止めます。</p>
+    <p>最後の山は、<strong>鍵</strong>でした。職人への手紙には、鍵（Claude API のキー）を添えなければなりません。その鍵を、お客さんから見える家の中に置いておくわけにはいきません。</p>
+    <p>牧子さんは、第六章で見つけたことを思い出しました。展示室の裏に、<strong>作業部屋</strong>があるかどうか。鍵は、Netlify の作業部屋の係にあずけました（Edge Functions）。家は、係に「この手紙を職人に届けて」と頼みます。係は、受付を通った印（ID トークン）がない頼みを断り、印のある頼みだけを、鍵を添えて職人に届けます。鍵を隠す。受付を通った人にだけ答える。時間切れにならないようにする。この3つを、全部そろえるのが大変でした。</p>
+    <p>展示室（GitHub Pages）には、画面の形だけ見られる家を飾りました。鍵もお願いの文も書庫に送っていないので、そこではしずくは返事をしません。</p>
+    <p>締め切りの日の朝、牧子さんは、家に名前をつけ直しました。「<strong>しずくと書くエンディングノート</strong>」。</p>
+    <p>この家は、Claude Code に教わりながら建てました。自分で打ったところと、書いてもらったところがあります。だから牧子さんは、説明書に、それを正直に書きました。そして、もうひとつ書きました。AIの迎合や、捏造や、誘導は、決まりを作っても起こりうる。だから、かなり神経を使っている、と。</p>
+    <p>三つの問いだけでは、ACPの草案には足りない。家族にも読んでもらえるように、読める人を本人が決められるようにしたい。しずくへの手紙は、まだまだ続きそうです。</p>
+  </div>
+</section>
+
 <!-- これから -->
-<section class="ch" id="ch9" data-title="これから">
+<section class="ch" id="next" data-title="これから">
   <div class="tag">これから</div>
   <h2>家を改装して、学校に届ける</h2>
   <div class="scene">
@@ -689,17 +882,23 @@ footer{max-width:860px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);f
         <tr class="row" style="animation-delay:2.1s"><td>家に引き出しをつけ、荷物をたたんでしまう</td><td>localStorage と JSON（読書メモ）</td><td class="ok">✓</td></tr>
         <tr class="row" style="animation-delay:2.3s"><td>あとから生まれるボタンは、棚の番人に見はってもらう</td><td>$("#list").on("click", ".toggle", …)</td><td class="ok">✓</td></tr>
         <tr class="row" style="animation-delay:2.5s"><td>書庫から、正しい机に家を呼びもどす</td><td>git clone（OneDrive から gs へ）</td><td class="ok">✓</td></tr>
+        <tr class="row" style="animation-delay:2.7s"><td>雲の上の蔵に、家族と同じノートをしまう</td><td>Firebase の Realtime Database（set・onValue・remove）</td><td class="ok">✓</td></tr>
+        <tr class="row" style="animation-delay:2.9s"><td>玄関に受付をつけ、蔵の番人に決まりを渡す</td><td>Google ログインとルール（auth != null）</td><td class="ok">✓</td></tr>
+        <tr class="row" style="animation-delay:3.1s"><td>書庫に送らないものを、名簿に書く</td><td>.gitignore（config.js）</td><td class="ok">✓</td></tr>
+        <tr class="row" style="animation-delay:3.3s"><td>遠くの職人に手紙を出し、決まった形で返事をもらう</td><td>Web API（Claude API と JSON）</td><td class="ok">✓</td></tr>
+        <tr class="row" style="animation-delay:3.5s"><td>前の手紙を覚えていない職人に、手紙の束を送る</td><td>会話を配列にためて、毎回まるごと送る</td><td class="ok">✓</td></tr>
+        <tr class="row" style="animation-delay:3.7s"><td>鍵は、展示室の裏の作業部屋にあずける</td><td>Netlify の Edge Functions</td><td class="ok">✓</td></tr>
       </tbody>
     </table>
   </div>
   <div class="text">
     <p>これから先は、同じ箱の中で、家を少しずつ改装していきます。改装のたびにノートに1行ずつ記録が増え、ひもを引くたびに、展示室の家も新しくなっていきます。</p>
-    <p>家を建てる人（HTML・CSS）、スイッチをつける人（JavaScript）、そして記録と書庫を使いこなす人（Git・GitHub）。この1か月で、牧子さんは、ひとつのプロダクトを作って、残して、人に届けるまでの道を、ひととおり歩きはじめました。</p>
+    <p>家を建てる人（HTML・CSS）、スイッチをつける人（JavaScript）、記録と書庫を使いこなす人（Git・GitHub）。そして、引き出しと蔵にしまい（localStorage・Firebase）、遠くの職人に手紙を出す人（Web API）。この2か月で、牧子さんは、ひとつのプロダクトを作って、残して、人に届けるまでの道を、ひととおり歩きはじめました。</p>
     <p>いつか、イノチAIという大きな家を、AIという職人たちといっしょに建て直すとき。どの部屋を誰が作ったのか、なぜそうしたのかを、ノートと書庫を読んで自分で確かめ、「これでいこう」と決める。その人になるための、最初の合鍵ができて、最初の1ページが書かれ、最初の家が展示室に並びました。</p>
   </div>
 </section>
 
-<footer>作業机と書庫の物語　｜　G's DEV32期・最初の1か月</footer>
+<footer>作業机と書庫の物語　｜　G's DEV32期・最初の2か月</footer>
 
 <script>
 (function(){
@@ -804,6 +1003,63 @@ footer{max-width:860px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);f
   }
   show8(false);
   document.getElementById('hime8b').addEventListener('click',()=>{d8.setDate(d8.getDate()+1);show8(true);});
+
+
+  // 第9章：分野のボタン（名札 data-cat を読んで、その棚だけ出す）
+  const cat9={
+    values:{n:'大切にしたいこと',i:['大切にしてきたこと','好きなこと・楽しみ','これからやりたいこと'],k:['treasured','likes','todo']},
+    medical:{n:'医療・介護',i:['延命措置','病名や余命を知りたいか','介護を受けたい場所','最期を迎えたい場所','代わりに決めてほしい人'],k:['lifeSupport','disclosure','carePlace','lastPlace','proxy']},
+    money:{n:'お金・財産',i:['使っている銀行や保険の会社名','大切な書類の置き場所','遺言書'],k:['banks','documents','will']},
+    funeral:{n:'葬儀・お墓',i:['葬儀の形','知らせてほしい人','お墓や供養のこと'],k:['style','notify','grave']},
+    message:{n:'大切な人へ',i:['メッセージ'],k:['message']}
+  };
+  function show9(key){
+    document.querySelectorAll('#cats9 .cat').forEach(b=>b.classList.toggle('on',b.dataset.cat===key));
+    const c=cat9[key];
+    const items=document.getElementById('items9'); items.textContent='';
+    const h=document.createElement('b'); h.textContent=c.n; items.appendChild(h);
+    c.i.forEach(t=>{const d=document.createElement('div'); d.textContent='・'+t; items.appendChild(d);});
+    const lines=['note = {'];
+    Object.keys(cat9).forEach(k=>{
+      const on=k===key;
+      if(on){ lines.push('<span class="hl">  '+k+': {'); cat9[k].k.forEach(x=>lines.push('    '+x+': "…",')); lines.push('  },</span>'); }
+      else lines.push('  '+k+': { … },');
+    });
+    lines.push('}');
+    document.getElementById('json9').innerHTML=lines.join('\n');
+  }
+  document.getElementById('cats9').addEventListener('click',e=>{const b=e.target.closest('.cat'); if(b) show9(b.dataset.cat);});
+  show9('values');
+
+  // 第10章：手紙の束（話すたびに、それまでの会話をまるごと送る）
+  const talk10=[];
+  const replies10=[
+    '縁側の夕方、西瓜の甘さ。その場面が、いまも浮かぶのですね。そのとき、となりにはだれがいましたか。',
+    'そうでしたか。その人と過ごした時間のなかで、いちばん覚えている声や言葉はありますか。',
+    'お話ししてくださって、ありがとうございます。いま思い出してみて、からだのどこかに、あたたかさを感じますか。',
+    'ゆっくりで大丈夫です。もう少し、そのころのことを聞かせてください。'
+  ];
+  const log10=document.getElementById('log10'), stack10=document.getElementById('stack10'), in10=document.getElementById('in10');
+  function draw10(){
+    stack10.textContent='';
+    const c=document.createElement('span'); c.className='cnt'; c.textContent='職人に送る束：'+talk10.length+'通'; stack10.appendChild(c);
+    const pre=document.createElement('div'); pre.style.whiteSpace='pre-wrap';
+    pre.textContent='messages: [\n'+talk10.map(m=>'  { role: "'+m.role+'",\n    content: "'+(m.content.length>22?m.content.slice(0,22)+'…':m.content)+'" }').join(',\n')+'\n]';
+    stack10.appendChild(pre);
+  }
+  function add10(role,text){
+    talk10.push({role,content:text});
+    const d=document.createElement('div'); d.className=role==='user'?'u':'s'; d.textContent=text; log10.appendChild(d);
+    log10.scrollTop=log10.scrollHeight; draw10();
+  }
+  document.getElementById('send10').addEventListener('click',()=>{
+    const t=in10.value.trim(); if(!t) return;
+    add10('user',t); in10.value='';
+    const k=talk10.filter(m=>m.role==='assistant').length;
+    setTimeout(()=>add10('assistant',replies10[Math.min(k,replies10.length-1)]),reduce?0:600);
+  });
+  in10.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing) document.getElementById('send10').click();});
+  draw10();
 
   // 4つの手順の輪（ゆっくり順番に光る）
   const nodes=[...document.querySelectorAll('#loop .step-node')];
